@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AuraUI Vector Mega Pack · Live Preview Studio</title>
+<meta name="description" content="RaiTech AuraUI Mega Vector Pack: 120 icons in four visual styles with offline search, recolor, copy and download." />
+<style>
+:root {
+  color-scheme: light;
+  --canvas: #F5F5F7;
+  --card: #FFFFFF;
+  --ink: #1D1D1F;
+  --ink-soft: #48484A;
+  --muted: #6E6E73;
+  --line: #E5E7EB;
+  --line-strong: #D8DBE2;
+  --accent: #0071E3;
+  --accent-soft: rgba(0, 113, 227, 0.10);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 12px 32px rgba(17, 24, 39, 0.09);
+  --font: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.page { max-width: 1240px; margin: 0 auto; padding: 56px 32px 80px; }
+.hero { margin-bottom: 30px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.brand-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 18px 9px 14px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em;
+  color: var(--ink); text-transform: uppercase;
+}
+.brand-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.version { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0 0 14px; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; }
+.lede { margin: 0 0 26px; max-width: 660px; font-size: 16px; color: var(--ink-soft); }
+.stats { list-style: none; display: flex; flex-wrap: wrap; gap: 28px; margin: 0; padding: 0; }
+.stats li { display: flex; align-items: baseline; gap: 7px; }
+.stats strong { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.stats span { font-size: 12.5px; color: var(--muted); }
+.toolbar {
+  position: sticky; top: 0; z-index: 20;
+  margin: 0 -32px 18px; padding: 14px 32px 12px;
+  background: rgba(245, 245, 247, 0.88);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.05);
+}
+.toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.toolbar-row + .toolbar-row { margin-top: 12px; }
+.search {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  flex: 1 1 320px; min-width: 260px; height: 46px; padding: 0 12px 0 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.search:focus-within { border-color: rgba(0, 113, 227, 0.55); box-shadow: 0 0 0 4px var(--accent-soft); }
+.search svg { flex: none; color: var(--muted); }
+.search input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14.5px; color: var(--ink); }
+.search input::placeholder { color: #9A9AA1; }
+.search kbd {
+  flex: none; font-family: var(--mono); font-size: 11px; color: var(--muted);
+  background: #F1F2F5; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px;
+  transition: opacity 0.18s ease;
+}
+.search:focus-within kbd { opacity: 0; }
+.tabs {
+  display: inline-flex; gap: 4px; padding: 4px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.tabs button {
+  appearance: none; border: 0; background: transparent; font: inherit;
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  padding: 9px 15px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.tabs button:hover { color: var(--ink); background: #F5F5F7; }
+.tabs button[aria-selected="true"] { color: #FFFFFF; background: var(--ink); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 auto; }
+.pills button {
+  appearance: none; border: 1px solid var(--line); background: var(--card);
+  color: var(--ink-soft); font: inherit; font-size: 12.5px; font-weight: 600;
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.pills button:hover { border-color: var(--line-strong); color: var(--ink); }
+.pills button[aria-pressed="true"] { background: var(--accent-soft); border-color: rgba(0, 113, 227, 0.35); color: var(--accent); }
+.pills .count { font-weight: 500; opacity: 0.7; margin-left: 4px; }
+.swatches { display: inline-flex; align-items: center; gap: 10px; padding-left: 4px; }
+.swatch-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.swatch {
+  width: 26px; height: 26px; padding: 0; border-radius: 50%;
+  border: 2px solid #FFFFFF; cursor: pointer; position: relative;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.swatch:hover { transform: scale(1.08); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px var(--accent-soft); }
+
+.meta-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 16px; }
+#result-count { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+#result-count .num { color: var(--accent); }
+.hint { margin: 0; font-size: 12.5px; color: var(--muted); }
+.hint strong { font-weight: 600; color: var(--ink-soft); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)); gap: 16px; }
+.card {
+  display: flex; flex-direction: column; padding: 12px;
+  background: var(--card); border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(17, 24, 39, 0.10); }
+.preview {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 104px; width: 100%; padding: 0; cursor: pointer;
+  background: #F7F8FA; border: 1px solid #EFF1F4; border-radius: var(--radius-sm);
+  color: var(--ink); transition: background 0.18s ease;
+}
+.preview:hover { background: #F2F4F8; }
+.preview svg { display: block; }
+.copy-hint {
+  position: absolute; right: 8px; bottom: 8px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent); background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 113, 227, 0.25); border-radius: 999px; padding: 3px 8px;
+  opacity: 0; transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.preview:hover .copy-hint, .preview:focus-visible .copy-hint { opacity: 1; transform: translateY(0); }
+.meta { padding: 12px 2px 10px; }
+.meta h2 { margin: 0; font-size: 13.5px; font-weight: 650; letter-spacing: -0.01em; }
+.meta code { display: block; margin-top: 3px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.actions { display: flex; gap: 8px; margin-top: auto; }
+.btn {
+  flex: 1 1 0; appearance: none; border: 1px solid transparent; border-radius: 10px;
+  font: inherit; font-size: 11.5px; font-weight: 650; letter-spacing: -0.01em;
+  padding: 9px 6px; cursor: pointer; white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.btn.primary { background: var(--accent-soft); color: var(--accent); }
+.btn.primary:hover { background: rgba(0, 113, 227, 0.18); }
+.btn.ghost { background: #FFFFFF; border-color: var(--line); color: var(--ink-soft); }
+.btn.ghost:hover { border-color: var(--line-strong); color: var(--ink); }
+.empty {
+  padding: 64px 20px; text-align: center; font-size: 14px; color: var(--muted);
+  background: var(--card); border: 1px dashed var(--line-strong); border-radius: var(--radius-lg);
+}
+.foot {
+  display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between;
+  margin-top: 56px; padding-top: 22px;
+  border-top: 1px solid rgba(17, 24, 39, 0.08);
+  font-size: 12px; color: var(--muted);
+}
+.foot p { margin: 0; }
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 60;
+  transform: translate(-50%, 14px);
+  padding: 12px 20px; border-radius: 999px;
+  background: var(--ink); color: #FFFFFF; font-size: 13px; font-weight: 600;
+  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.28);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .page { padding: 36px 20px 64px; }
+  .toolbar { margin: 0 -20px 16px; padding: 12px 20px; }
+  .hint { display: none; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .card:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="brand-pill"><span class="dot"></span>RaiTech Digital Studio</span>
+      <span class="version">AuraUI Pack v1.0.0</span>
+    </div>
+    <h1>AuraUI Vector Mega Pack</h1>
+    <p class="lede">120 precision-drawn icons on a 24×24 grid, exported in four visual styles. Everything on this page is embedded — search, switch styles, recolor, copy and download without a single network request.</p>
+    <ul class="stats">
+      <li><strong>120</strong><span>icons</span></li>
+      <li><strong>4</strong><span>styles</span></li>
+      <li><strong>480</strong><span>SVG files</span></li>
+      <li><strong>6</strong><span>categories</span></li>
+    </ul>
+  </header>
+
+  <section class="toolbar" aria-label="Studio controls">
+    <div class="toolbar-row">
+      <label class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <input id="search" type="search" placeholder="Search 120 icons by name, id or tag" autocomplete="off" spellcheck="false" aria-label="Search icons" />
+        <kbd>/</kbd>
+      </label>
+      <div class="tabs" id="style-tabs" role="tablist" aria-label="Visual style"></div>
+    </div>
+    <div class="toolbar-row">
+      <div class="pills" id="category-pills" role="group" aria-label="Filter by category"></div>
+      <div class="swatches" id="swatches" role="group" aria-label="Preview color"><span class="swatch-label">Color</span></div>
+    </div>
+  </section>
+
+  <div class="meta-row">
+    <p id="result-count" aria-live="polite"></p>
+    <p class="hint">Tap an icon to <strong>copy</strong> its SVG, or use the buttons under each tile.</p>
+  </div>
+
+  <main class="grid" id="grid" aria-label="Icon library"></main>
+  <p class="empty" id="empty" hidden>No icons match your search. Try another word, or pick <strong>All</strong> and clear the search field.</p>
+
+  <footer class="foot">
+    <p>RaiTech Digital Studio · AuraUI Vector Mega Pack v1.0.0</p>
+    <p>120 icons × 4 styles = 480 production-ready SVGs · offline-ready studio</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const PACK = [{"id":"prompt-spark","name":"Prompt Spark","category":"AI & Neural Workflows","tags":["prompt","spark","assistant"],"secondary":["<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"13\" rx=\"4\"/>","<path d=\"M8 17l-.5 3 4-3\"/>"],"primary":["<path d=\"M7 9h4M7 12h6\"/>","<path d=\"M16 7.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z\"/>"]},{"id":"neural-node","name":"Neural Node","category":"AI & Neural Workflows","tags":["neural","network","node"],"secondary":["<circle cx=\"6\" cy=\"8\" r=\"2.4\"/>","<circle cx=\"17.5\" cy=\"7.5\" r=\"2.4\"/>","<circle cx=\"12\" cy=\"17\" r=\"2.4\"/>"],"primary":["<path d=\"M8.1 8.8l2.5 5.9M15.6 8.6l-2.3 5.9\"/>","<path d=\"M8.4 7.7l6.7-.2\"/>"]},{"id":"token-meter","name":"Token Meter","category":"AI & Neural Workflows","tags":["token","meter","usage"],"secondary":["<rect x=\"3\" y=\"9\" width=\"18\" height=\"6\" rx=\"3\"/>"],"primary":["<path d=\"M7.5 9v6M12 9v6M16.5 9v6\"/>","<circle cx=\"5\" cy=\"12\" r=\"1\"/>"]},{"id":"model-weights","name":"Model Weights","category":"AI & Neural Workflows","tags":["weights","model","tuning"],"secondary":["<rect x=\"5\" y=\"6\" width=\"3.5\" height=\"12\" rx=\"1.75\"/>","<rect x=\"10.25\" y=\"6\" width=\"3.5\" height=\"12\" rx=\"1.75\"/>","<rect x=\"15.5\" y=\"6\" width=\"3.5\" height=\"12\" rx=\"1.75\"/>"],"primary":["<path d=\"M5 10h3.5M10.25 14.5h3.5M15.5 7.5h3.5\"/>"]},{"id":"vector-db","name":"Vector DB","category":"AI & Neural Workflows","tags":["vector","database","storage"],"secondary":["<ellipse cx=\"12\" cy=\"6.5\" rx=\"7.5\" ry=\"2.5\"/>","<path d=\"M4.5 6.5v11c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-11\"/>","<path d=\"M4.5 11.7c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5\"/>"],"primary":["<circle cx=\"9.5\" cy=\"15.7\" r=\".9\"/>","<circle cx=\"12\" cy=\"15.7\" r=\".9\"/>","<circle cx=\"14.5\" cy=\"15.7\" r=\".9\"/>"]},{"id":"agent-core","name":"Agent Core","category":"AI & Neural Workflows","tags":["agent","core","autonomy"],"secondary":["<path d=\"M12 3.5l7.2 4.1v8.8L12 20.5l-7.2-4.1V7.6z\"/>","<circle cx=\"12\" cy=\"12\" r=\"3.2\"/>"],"primary":["<path d=\"M12 3.5v2.4M12 18.5v1.9M4.8 7.6l2.1 1.2M17.1 15.2l2.1 1.2\"/>","<path d=\"M4.8 16.4l2.1-1.2M17.1 8.8l2.1-1.2\"/>"]},{"id":"voice-wave","name":"Voice Wave","category":"AI & Neural Workflows","tags":["voice","audio","wave"],"secondary":["<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"5\"/>"],"primary":["<path d=\"M7 10.2v3.6M10 8.8v6.4M13.5 10v4M16.8 9.4v5.2\"/>"]},{"id":"image-synth","name":"Image Synth","category":"AI & Neural Workflows","tags":["image","synth","generate"],"secondary":["<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"4\"/>","<circle cx=\"8.3\" cy=\"9.7\" r=\"1.5\"/>"],"primary":["<path d=\"M4.6 17l4.2-4.2 2.9 2.6 3.3-4.2 4.4 5.8\"/>","<path d=\"M17 6.8l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z\"/>"]},{"id":"gpu-cluster","name":"GPU Cluster","category":"AI & Neural Workflows","tags":["compute","cluster","hardware"],"secondary":["<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/>","<rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/>","<rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>","<rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>"],"primary":["<path d=\"M7.5 1.8v2.2M7.5 20v2.2M16.5 1.8v2.2M16.5 20v2.2\"/>","<path d=\"M1.8 7.5h2.2M1.8 16.5h2.2M20 7.5h2.2M20 16.5h2.2\"/>"]},{"id":"local-engine","name":"Local Engine","category":"AI & Neural Workflows","tags":["local","engine","on-device"],"secondary":["<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"4\"/>","<rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.8\"/>"],"primary":["<path d=\"M8 2.6v2.4M12 2.6v2.4M16 2.6v2.4M8 19v2.4M12 19v2.4M16 19v2.4\"/>","<path d=\"M2.6 8h2.4M2.6 12h2.4M2.6 16h2.4M19 8h2.4M19 12h2.4M19 16h2.4\"/>"]},{"id":"context-window","name":"Context Window","category":"AI & Neural Workflows","tags":["context","window","memory"],"secondary":["<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>","<path d=\"M3 9h18\"/>"],"primary":["<circle cx=\"6.6\" cy=\"6.5\" r=\".85\"/>","<path d=\"M9.5 6.5h8\"/>","<path d=\"M7 13h10M7 16.5h6\"/>"]},{"id":"rag-index","name":"RAG Index","category":"AI & Neural Workflows","tags":["retrieval","index","grounding"],"secondary":["<rect x=\"6\" y=\"3.5\" width=\"13.5\" height=\"10.5\" rx=\"3\"/>","<rect x=\"4.5\" y=\"6.5\" width=\"13.5\" height=\"10.5\" rx=\"3\"/>"],"primary":["<path d=\"M12 8.2v5M9.9 11l2.1 2.2 2.1-2.2\"/>","<path d=\"M7 16.8h6.5\"/>"]},{"id":"fine-tune","name":"Fine Tune","category":"AI & Neural Workflows","tags":["tune","calibrate","dial"],"secondary":["<path d=\"M4.8 16.5a7.2 7.2 0 1 1 14.4 0\"/>","<circle cx=\"12\" cy=\"16.5\" r=\"2.4\"/>"],"primary":["<path d=\"M12 6.6V8.4M6.1 10.6l1.3 1.3M17.9 10.6l-1.3 1.3\"/>","<path d=\"M3.2 16.5h1.5M19.3 16.5h1.5\"/>"]},{"id":"embedding-grid","name":"Embedding Grid","category":"AI & Neural Workflows","tags":["embedding","grid","matrix"],"secondary":["<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\"/>","<path d=\"M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17\"/>"],"primary":["<circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\"/>","<circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\"/>","<path d=\"M10.4 10.4l2.9 2.9\"/>"]},{"id":"semantic-search","name":"Semantic Search","category":"AI & Neural Workflows","tags":["semantic","search","discovery"],"secondary":["<circle cx=\"10.8\" cy=\"10.8\" r=\"6.2\"/>","<path d=\"M15.3 15.3 20.4 20.4\"/>"],"primary":["<path d=\"M7.8 9.2h6M7.8 12.2h3.8\"/>","<path d=\"M17.4 4.4l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z\"/>"]},{"id":"chat-thread","name":"Chat Thread","category":"AI & Neural Workflows","tags":["chat","thread","conversation"],"secondary":["<rect x=\"10\" y=\"10.5\" width=\"11.5\" height=\"9.5\" rx=\"3.5\"/>"],"primary":["<rect x=\"2.5\" y=\"3.5\" width=\"11\" height=\"10\" rx=\"3.5\"/>","<path d=\"M5.5 13.5V17l3.5-3.5\"/>","<path d=\"M6 8h5M6 10.8h2.5\"/>"]},{"id":"logic-chain","name":"Logic Chain","category":"AI & Neural Workflows","tags":["logic","chain","reasoning"],"secondary":["<rect x=\"2.5\" y=\"9\" width=\"6\" height=\"6\" rx=\"2\"/>","<rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"2\"/>","<rect x=\"15.5\" y=\"9\" width=\"6\" height=\"6\" rx=\"2\"/>"],"primary":["<path d=\"M8.5 12h.5M15 12h.5\"/>","<circle cx=\"12\" cy=\"12\" r=\"1\"/>"]},{"id":"safety-filter","name":"Safety Filter","category":"AI & Neural Workflows","tags":["safety","filter","trust"],"secondary":["<path d=\"M12 3.2l7 2.6v5.7c0 4.1-2.9 7.4-7 9.3-4.1-1.9-7-5.2-7-9.3V5.8z\"/>"],"primary":["<path d=\"M9 8.2h6\"/>","<path d=\"M8.6 12.1l2.4 2.4 4.6-4.8\"/>"]},{"id":"batch-queue","name":"Batch Queue","category":"AI & Neural Workflows","tags":["batch","queue","jobs"],"secondary":["<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"4.5\" rx=\"2.25\"/>","<rect x=\"3.5\" y=\"9.75\" width=\"17\" height=\"4.5\" rx=\"2.25\"/>","<rect x=\"3.5\" y=\"15.5\" width=\"17\" height=\"4.5\" rx=\"2.25\"/>"],"primary":["<path d=\"M6.5 6.25h4M6.5 12h5.5M6.5 18.25h3.5\"/>","<path d=\"M14.8 12l1.4 1.4 2.4-2.6\"/>"]},{"id":"api-bridge","name":"API Bridge","category":"AI & Neural Workflows","tags":["api","bridge","integration"],"secondary":["<rect x=\"3\" y=\"9\" width=\"6\" height=\"6\" rx=\"2\"/>","<rect x=\"15\" y=\"9\" width=\"6\" height=\"6\" rx=\"2\"/>","<path d=\"M9.2 11.7c.8-5.2 4.8-5.2 5.6 0\"/>"],"primary":["<path d=\"M9 12.5h6\"/>","<path d=\"M10.9 11.2 9.7 12.5l1.2 1.3M13.1 11.2l1.2 1.3-1.2 1.3\"/>"]},{"id":"bento-grid","name":"Bento Grid","category":"SaaS UI & Controls","tags":["grid","bento","layout"],"secondary":["<rect x=\"3\" y=\"3\" width=\"8\" height=\"8\" rx=\"2.5\"/>","<rect x=\"13\" y=\"3\" width=\"8\" height=\"5\" rx=\"2.5\"/>","<rect x=\"13\" y=\"10\" width=\"8\" height=\"11\" rx=\"2.5\"/>","<rect x=\"3\" y=\"13\" width=\"8\" height=\"8\" rx=\"2.5\"/>"],"primary":["<path d=\"M5.5 6.5h3M15.5 5.5h3M15.5 15.5h3M5.5 17h3\"/>"]},{"id":"sidebar-dock","name":"Sidebar Dock","category":"SaaS UI & Controls","tags":["sidebar","dock","navigation"],"secondary":["<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>","<path d=\"M9.5 4v16\"/>"],"primary":["<path d=\"M5.3 8h1.8M5.3 12h1.8M5.3 16h1.8\"/>","<path d=\"M12.5 8.5h5.5M12.5 12h3.5M12.5 15.5h4.5\"/>"]},{"id":"command-key","name":"Command Key","category":"SaaS UI & Controls","tags":["shortcut","key","input"],"secondary":["<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/>","<circle cx=\"7\" cy=\"7\" r=\".9\"/>"],"primary":["<path d=\"M16 9.2v4.6H9.4\"/>","<path d=\"M11.4 11.4 9.2 13.8l2.2 2.2\"/>"]},{"id":"filter-pills","name":"Filter Pills","category":"SaaS UI & Controls","tags":["filter","pills","refine"],"secondary":["<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"4\" rx=\"2\"/>","<rect x=\"3\" y=\"10\" width=\"18\" height=\"4\" rx=\"2\"/>","<rect x=\"3\" y=\"15.5\" width=\"18\" height=\"4\" rx=\"2\"/>"],"primary":["<path d=\"M6.5 6.5h6.5M6.5 12h5M6.5 17.5h4\"/>","<path d=\"M16 12l1.3 1.4 2.2-2.4\"/>"]},{"id":"analytics-pulse","name":"Analytics Pulse","category":"SaaS UI & Controls","tags":["analytics","pulse","metrics"],"secondary":["<rect x=\"3\" y=\"3.5\" width=\"18\" height=\"17\" rx=\"4\"/>","<path d=\"M6.5 16.8h11\"/>"],"primary":["<path d=\"M6.5 12.8h2.2l1.7-3.6 2.6 7 2-5.2 1.3 1.8h1.7\"/>"]},{"id":"webhook-hook","name":"Webhook Hook","category":"SaaS UI & Controls","tags":["webhook","event","trigger"],"secondary":["<circle cx=\"6\" cy=\"6\" r=\"2.2\"/>","<circle cx=\"18\" cy=\"6\" r=\"2.2\"/>","<circle cx=\"12\" cy=\"18.2\" r=\"2.2\"/>"],"primary":["<circle cx=\"12\" cy=\"12\" r=\"1.5\"/>","<path d=\"M10.8 10.9 7.6 7.7M13.2 10.9l3.2-3.2M12 13.5v2.5\"/>"]},{"id":"key-credential","name":"Key Credential","category":"SaaS UI & Controls","tags":["key","credential","access"],"secondary":["<circle cx=\"8.5\" cy=\"15.5\" r=\"4.3\"/>"],"primary":["<path d=\"M11.6 12.5 19 5.1\"/>","<path d=\"M15.7 8.4l1.5 1.5M13.8 10.3l1.5 1.5\"/>"]},{"id":"rate-gauge","name":"Rate Gauge","category":"SaaS UI & Controls","tags":["rate","gauge","limit"],"secondary":["<path d=\"M3.8 16.6a8.2 8.2 0 0 1 16.4 0\"/>","<path d=\"M6.4 11l-1.5-1.5M12 8.2V6.2M17.6 11l1.5-1.5\"/>","<path d=\"M3.8 16.6H2.2M20.2 16.6h1.6\"/>"],"primary":["<path d=\"M12 16.6l4.4-4.2\"/>","<circle cx=\"12\" cy=\"16.6\" r=\"1.7\"/>"]},{"id":"status-beacon","name":"Status Beacon","category":"SaaS UI & Controls","tags":["status","beacon","signal"],"secondary":["<path d=\"M8.6 20.6h6.8M12 20.6v-4.3\"/>","<circle cx=\"12\" cy=\"13.6\" r=\"2.4\"/>"],"primary":["<path d=\"M8.7 11.6a5 5 0 0 1 6.6 0\"/>","<path d=\"M6.2 8.9a8.6 8.6 0 0 1 11.6 0\"/>"]},{"id":"theme-switch","name":"Theme Switch","category":"SaaS UI & Controls","tags":["theme","toggle","contrast"],"secondary":["<rect x=\"2.5\" y=\"6.5\" width=\"19\" height=\"11\" rx=\"5.5\"/>"],"primary":["<circle cx=\"8\" cy=\"12\" r=\"3.2\"/>","<path d=\"M17.7 9.2a3.4 3.4 0 1 0 0 5.6 4.1 4.1 0 0 1 0-5.6z\"/>"]},{"id":"workspace-hub","name":"Workspace Hub","category":"SaaS UI & Controls","tags":["workspace","hub","spaces"],"secondary":["<circle cx=\"12\" cy=\"12\" r=\"2.8\"/>","<rect x=\"3\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1.8\"/>","<rect x=\"15.5\" y=\"3\" width=\"5.5\" height=\"5.5\" rx=\"1.8\"/>","<rect x=\"3\" y=\"15.5\" width=\"5.5\" height=\"5.5\" rx=\"1.8\"/>","<rect x=\"15.5\" y=\"15.5\" width=\"5.5\" height=\"5.5\" rx=\"1.8\"/>"],"primary":["<path d=\"M8.8 8.8 10.3 10.3M15.2 8.8l-1.5 1.5\"/>","<path d=\"M8.8 15.2l1.5-1.5M15.2 15.2l-1.5-1.5\"/>"]},{"id":"notification-bell","name":"Notification Bell","category":"SaaS UI & Controls","tags":["notification","bell","alert"],"secondary":["<path d=\"M12 4.2a5.4 5.4 0 0 0-5.4 5.4c0 3.5-1 5-2 6.2h14.8c-1-1.2-2-2.7-2-6.2A5.4 5.4 0 0 0 12 4.2z\"/>","<path d=\"M12 4.2V2.9\"/>"],"primary":["<path d=\"M10 18.6a2.1 2.1 0 0 0 4.1 0\"/>","<circle cx=\"18.4\" cy=\"5.4\" r=\"2.3\"/>"]},{"id":"user-profile","name":"User Profile","category":"SaaS UI & Controls","tags":["user","profile","account"],"secondary":["<rect x=\"3\" y=\"3.5\" width=\"18\" height=\"17\" rx=\"4.5\"/>"],"primary":["<circle cx=\"12\" cy=\"9.3\" r=\"3.4\"/>","<path d=\"M5.2 18.8c.6-3.6 3.4-5.7 6.8-5.7s6.2 2.1 6.8 5.7\"/>"]},{"id":"team-cluster","name":"Team Cluster","category":"SaaS UI & Controls","tags":["team","members","group"],"secondary":["<circle cx=\"12\" cy=\"8.4\" r=\"3\"/>","<circle cx=\"5.7\" cy=\"10.3\" r=\"2.3\"/>","<circle cx=\"18.3\" cy=\"10.3\" r=\"2.3\"/>"],"primary":["<path d=\"M6.8 18.4c.4-3.2 2.5-5 5.2-5s4.8 1.8 5.2 5\"/>","<path d=\"M2.6 17.4c.2-2.3 1.6-3.6 3.1-3.6s2.7 1 3.1 2.5\"/>","<path d=\"M21.4 17.4c-.2-2.3-1.6-3.6-3.1-3.6s-2.7 1-3.1 2.5\"/>"]},{"id":"settings-gear","name":"Settings Gear","category":"SaaS UI & Controls","tags":["settings","gear","preferences"],"secondary":["<circle cx=\"12\" cy=\"12\" r=\"7\"/>","<circle cx=\"12\" cy=\"12\" r=\"3\"/>"],"primary":["<path d=\"M12 2.2v2.8M12 19v2.8M2.2 12h2.8M19 12h2.8\"/>","<path d=\"M5.1 5.1l2 2M16.9 16.9l2 2M18.9 5.1l-2 2M7.1 16.9l-2 2\"/>"]},{"id":"slider-control","name":"Slider Control","category":"SaaS UI & Controls","tags":["slider","range","control"],"secondary":["<rect x=\"3\" y=\"10.5\" width=\"18\" height=\"3\" rx=\"1.5\"/>","<path d=\"M6 16.5h2M11 16.5h2M16 16.5h2\"/>"],"primary":["<path d=\"M4.5 12h4\"/>","<circle cx=\"9\" cy=\"12\" r=\"3.2\"/>"]},{"id":"toggle-pill","name":"Toggle Pill","category":"SaaS UI & Controls","tags":["toggle","switch","state"],"secondary":["<rect x=\"2.5\" y=\"7.5\" width=\"19\" height=\"9\" rx=\"4.5\"/>"],"primary":["<circle cx=\"16.5\" cy=\"12\" r=\"2.9\"/>","<path d=\"M15.3 12l.9.9 1.7-1.9\"/>"]},{"id":"search-lens","name":"Search Lens","category":"SaaS UI & Controls","tags":["search","lens","find"],"secondary":["<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/>","<path d=\"M15 15 20.4 20.4\"/>"],"primary":["<path d=\"M7.8 9h5.4M7.8 12h3.4\"/>"]},{"id":"layout-split","name":"Layout Split","category":"SaaS UI & Controls","tags":["layout","split","panels"],"secondary":["<rect x=\"3\" y=\"3.5\" width=\"18\" height=\"17\" rx=\"4\"/>"],"primary":["<path d=\"M12 3.5v17\"/>","<path d=\"M6.2 8.5h3M6.2 11.5h3M6.2 14.5h3\"/>","<path d=\"M15 8.5h2.8M15 11.5h2.8M15 14.5h2.8\"/>"]},{"id":"modal-window","name":"Modal Window","category":"SaaS UI & Controls","tags":["modal","dialog","overlay"],"secondary":["<rect x=\"2.5\" y=\"4.5\" width=\"19\" height=\"15\" rx=\"4.5\"/>"],"primary":["<rect x=\"6\" y=\"8\" width=\"12\" height=\"8\" rx=\"2.8\"/>","<path d=\"M14.2 11l2 2M16.2 11l-2 2\"/>","<path d=\"M9 13.5h4\"/>"]},{"id":"code-brackets","name":"Code Brackets","category":"File, Data & Code Systems","tags":["code","brackets","syntax"],"secondary":["<rect x=\"3\" y=\"3.5\" width=\"18\" height=\"17\" rx=\"4\"/>"],"primary":["<path d=\"M10 8.5 6.5 12l3.5 3.5M14 8.5 17.5 12 14 15.5\"/>","<path d=\"M13 7.5l-2 9\"/>"]},{"id":"terminal-shell","name":"Terminal Shell","category":"File, Data & Code Systems","tags":["terminal","shell","command"],"secondary":["<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/>","<path d=\"M3 8.5h18\"/>"],"primary":["<path d=\"M7 12l2.8 2.6L7 17.2\"/>","<path d=\"M12.5 17.2h4.5\"/>"]},{"id":"git-branch","name":"Git Branch","category":"File, Data & Code Systems","tags":["branch","version","history"],"secondary":["<circle cx=\"7\" cy=\"6\" r=\"2\"/>","<circle cx=\"7\" cy=\"18\" r=\"2\"/>","<circle cx=\"17\" cy=\"9\" r=\"2\"/>"],"primary":["<path d=\"M7 8v8\"/>","<path d=\"M9 6h3a3 3 0 0 1 3 3\"/>"]},{"id":"git-merge","name":"Git Merge","category":"File, Data & Code Systems","tags":["merge","branch","combine"],"secondary":["<circle cx=\"17\" cy=\"6\" r=\"2\"/>","<circle cx=\"17\" cy=\"18\" r=\"2\"/>","<circle cx=\"6.5\" cy=\"10\" r=\"2\"/>"],"primary":["<path d=\"M17 8v8\"/>","<path d=\"M8.5 10h3a5.5 5.5 0 0 1 5.5 6\"/>"]},{"id":"json-schema","name":"JSON Schema","category":"File, Data & Code Systems","tags":["json","schema","structure"],"secondary":["<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"16\" rx=\"4.5\"/>"],"primary":["<path d=\"M9.5 7c-1.6 0-2.2.7-2.2 2.2v1.3c0 1.1-.7 1.8-1.8 1.8 1.1 0 1.8.7 1.8 1.8v1.7c0 1.5.6 2.2 2.2 2.2\"/>","<path d=\"M14.5 7c1.6 0 2.2.7 2.2 2.2v1.3c0 1.1.7 1.8 1.8 1.8-1.1 0-1.8.7-1.8 1.8v1.7c0 1.5-.6 2.2-2.2 2.2\"/>","<path d=\"M12 10.8h.01M12 13.3h.01\"/>"]},{"id":"database-stack","name":"Database Stack","category":"File, Data & Code Systems","tags":["database","stack","records"],"secondary":["<rect x=\"4\" y=\"3.5\" width=\"16\" height=\"7\" rx=\"3.5\"/>","<rect x=\"4\" y=\"13.5\" width=\"16\" height=\"7\" rx=\"3.5\"/>"],"primary":["<path d=\"M7 7h.01M7 17h.01\"/>","<path d=\"M9.8 7h5.4M9.8 17h5.4\"/>","<path d=\"M12 10.5v3\"/>"]},{"id":"cloud-sync","name":"Cloud Sync","category":"File, Data & Code Systems","tags":["cloud","sync","transfer"],"secondary":["<path d=\"M7 18.5h9.5a4.1 4.1 0 0 0 .7-8.1A6.1 6.1 0 0 0 6.5 10.3 4.4 4.4 0 0 0 7 18.5z\"/>"],"primary":["<path d=\"M10 14.8v-3.6M10 11.2l-1.4 1.5M10 11.2l1.4 1.5\"/>","<path d=\"M14.5 11.2v3.6M14.5 14.8l-1.4-1.5M14.5 14.8l1.4-1.5\"/>"]},{"id":"cloud-upload","name":"Cloud Upload","category":"File, Data & Code Systems","tags":["cloud","upload","publish"],"secondary":["<path d=\"M7.5 18.5h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.9 4.3 4.3 0 0 0 7.5 18.5z\"/>"],"primary":["<path d=\"M12 16.8v-6\"/>","<path d=\"M9.4 13.2 12 10.6l2.6 2.6\"/>"]},{"id":"archive-zip","name":"Archive Zip","category":"File, Data & Code Systems","tags":["archive","zip","compress"],"secondary":["<rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"3\"/>","<path d=\"M3.5 10.5h17\"/>"],"primary":["<path d=\"M12 12.5v1.4M12 16.2v1.4\"/>","<circle cx=\"12\" cy=\"14.9\" r=\"1.5\"/>"]},{"id":"folder-tree","name":"Folder Tree","category":"File, Data & Code Systems","tags":["folder","tree","hierarchy"],"secondary":["<rect x=\"3\" y=\"4\" width=\"7\" height=\"5\" rx=\"2\"/>","<rect x=\"3\" y=\"15\" width=\"7\" height=\"5\" rx=\"2\"/>","<rect x=\"14\" y=\"9.5\" width=\"7\" height=\"5\" rx=\"2\"/>"],"primary":["<path d=\"M10 6.5h2.5v5.5M10 17.5h2.5V12\"/>","<path d=\"M12.5 12h1.5\"/>"]},{"id":"file-document","name":"File Document","category":"File, Data & Code Systems","tags":["document","file","page"],"secondary":["<path d=\"M6 3.5h8l4 4v13H6z\"/>","<path d=\"M14 3.5v4h4\"/>"],"primary":["<path d=\"M9 11h6M9 14h6M9 17h4\"/>"]},{"id":"file-export","name":"File Export","category":"File, Data & Code Systems","tags":["export","file","share"],"secondary":["<path d=\"M5 3.5h8l4 4v13H5z\"/>","<path d=\"M13 3.5v4h4\"/>"],"primary":["<path d=\"M8 9h4\"/>","<path d=\"M10.5 16.5h7M15 14l2.5 2.5-2.5 2.5\"/>"]},{"id":"regex-filter","name":"Regex Filter","category":"File, Data & Code Systems","tags":["regex","pattern","match"],"secondary":["<rect x=\"2.5\" y=\"4.5\" width=\"19\" height=\"15\" rx=\"5\"/>"],"primary":["<path d=\"M8 14.5h.01\"/>","<path d=\"M14 8.2v5.4M10.9 9.5l4.4 2.8M15.3 9.5l-4.4 2.8\"/>"]},{"id":"webhook-payload","name":"Webhook Payload","category":"File, Data & Code Systems","tags":["webhook","payload","message"],"secondary":["<rect x=\"3\" y=\"5.5\" width=\"12.5\" height=\"13\" rx=\"3.5\"/>","<path d=\"M3 9.5h12.5\"/>"],"primary":["<path d=\"M6 13h6M6 16h3.5\"/>","<path d=\"M15.5 16.5h5M18.2 14l2.3 2.5-2.3 2.5\"/>"]},{"id":"server-rack","name":"Server Rack","category":"File, Data & Code Systems","tags":["server","rack","hosting"],"secondary":["<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"5\" rx=\"2\"/>","<rect x=\"3.5\" y=\"9.5\" width=\"17\" height=\"5\" rx=\"2\"/>","<rect x=\"3.5\" y=\"15.5\" width=\"17\" height=\"5\" rx=\"2\"/>"],"primary":["<path d=\"M7 6h.01M7 12h.01M7 18h.01\"/>","<path d=\"M10 6h7M10 12h7M10 18h7\"/>"]},{"id":"cpu-chip","name":"CPU Chip","category":"File, Data & Code Systems","tags":["chip","processor","silicon"],"secondary":["<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"3.5\"/>","<rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\" rx=\"1.5\"/>"],"primary":["<path d=\"M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5\"/>","<path d=\"M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5\"/>"]},{"id":"hard-drive","name":"Hard Drive","category":"File, Data & Code Systems","tags":["drive","storage","disk"],"secondary":["<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"3.5\"/>","<path d=\"M2.5 13.5h19\"/>"],"primary":["<path d=\"M6 16.5h.01M9 16.5h.01\"/>","<path d=\"M14 16.5h4.5\"/>","<path d=\"M6 9.5h5\"/>"]},{"id":"table-grid","name":"Table Grid","category":"File, Data & Code Systems","tags":["table","grid","columns"],"secondary":["<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3.5\"/>"],"primary":["<path d=\"M3 9h18\"/>","<path d=\"M9.5 9v11M15 9v11\"/>","<path d=\"M3 14.5h18\"/>"]},{"id":"csv-sheet","name":"CSV Sheet","category":"File, Data & Code Systems","tags":["csv","sheet","columns"],"secondary":["<rect x=\"4.5\" y=\"3.5\" width=\"15\" height=\"17\" rx=\"3\"/>"],"primary":["<path d=\"M7 8.5h10\"/>","<path d=\"M7 12h10M7 15.5h10\"/>","<path d=\"M12 12v7\"/>"]},{"id":"binary-stream","name":"Binary Stream","category":"File, Data & Code Systems","tags":["binary","stream","bits"],"secondary":["<rect x=\"2.5\" y=\"8\" width=\"19\" height=\"8\" rx=\"4\"/>"],"primary":["<path d=\"M6.5 12h.01M12 12h.01M17.5 12h.01\"/>","<path d=\"M9.2 10.6v2.8M14.7 10.6v2.8\"/>"]},{"id":"waveform-track","name":"Waveform Track","category":"Media, Audio & Video Studio","tags":["waveform","track","audio"],"secondary":["<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"4\"/>"],"primary":["<path d=\"M6.5 12h1.2M17 12h1.2\"/>","<path d=\"M9.5 9v6M12 7.5v9M14.5 10v4\"/>"]},{"id":"stem-splitter","name":"Stem Splitter","category":"Media, Audio & Video Studio","tags":["stem","splitter","mixdown"],"secondary":["<circle cx=\"6.5\" cy=\"12\" r=\"3.2\"/>","<circle cx=\"19\" cy=\"7.5\" r=\"1.5\"/>","<circle cx=\"19\" cy=\"12\" r=\"1.5\"/>","<circle cx=\"19\" cy=\"16.5\" r=\"1.5\"/>"],"primary":["<path d=\"M9.7 12h2.3M12 12l5.4-4.4M12 12h5.5M12 12l5.4 4.4\"/>"]},{"id":"equalizer-bars","name":"Equalizer Bars","category":"Media, Audio & Video Studio","tags":["equalizer","levels","mixer"],"secondary":["<rect x=\"3.5\" y=\"2.5\" width=\"17\" height=\"19\" rx=\"5\"/>"],"primary":["<path d=\"M7 15.5V9M10.5 16.5V7M14 16.5v-4M17.5 15.5V9.5\"/>"]},{"id":"studio-mic","name":"Studio Mic","category":"Media, Audio & Video Studio","tags":["microphone","studio","record"],"secondary":["<rect x=\"9\" y=\"3\" width=\"6\" height=\"10\" rx=\"3\"/>","<path d=\"M5.5 11.5a6.5 6.5 0 0 0 13 0\"/>"],"primary":["<path d=\"M12 18v3\"/>","<path d=\"M8.5 21h7\"/>"]},{"id":"headphones-monitor","name":"Headphones Monitor","category":"Media, Audio & Video Studio","tags":["headphones","monitor","listen"],"secondary":["<path d=\"M4 14v-2a8 8 0 0 1 16 0v2\"/>"],"primary":["<rect x=\"3\" y=\"13\" width=\"4.5\" height=\"7\" rx=\"2.2\"/>","<rect x=\"16.5\" y=\"13\" width=\"4.5\" height=\"7\" rx=\"2.2\"/>"]},{"id":"speaker-output","name":"Speaker Output","category":"Media, Audio & Video Studio","tags":["speaker","output","playback"],"secondary":["<rect x=\"7\" y=\"3.5\" width=\"10\" height=\"17\" rx=\"3\"/>"],"primary":["<circle cx=\"12\" cy=\"14\" r=\"3\"/>","<circle cx=\"12\" cy=\"7.5\" r=\"1\"/>","<path d=\"M18.8 9.5a6 6 0 0 1 0 5\"/>"]},{"id":"volume-level","name":"Volume Level","category":"Media, Audio & Video Studio","tags":["volume","level","loudness"],"secondary":["<path d=\"M4 9.5h3l4-3.5v12l-4-3.5H4z\"/>"],"primary":["<path d=\"M14 8.5a5 5 0 0 1 0 7\"/>","<path d=\"M16.8 6a9 9 0 0 1 0 12\"/>"]},{"id":"video-frame","name":"Video Frame","category":"Media, Audio & Video Studio","tags":["video","frame","preview"],"secondary":["<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"4\"/>"],"primary":["<path d=\"M6 9V7.5h1.5M18 9V7.5h-1.5M6 15v1.5h1.5M18 15v1.5h-1.5\"/>","<path d=\"M10.5 9.5l4 2.5-4 2.5z\"/>"]},{"id":"timeline-cut","name":"Timeline Cut","category":"Media, Audio & Video Studio","tags":["timeline","cut","edit"],"secondary":["<rect x=\"3\" y=\"9.5\" width=\"18\" height=\"5\" rx=\"2.5\"/>"],"primary":["<path d=\"M9 6.5v11M15 6.5v11\"/>","<path d=\"M12 3.5v4\"/>","<path d=\"M10.5 7.5h3l-1.5 2z\"/>"]},{"id":"clapper-board","name":"Clapper Board","category":"Media, Audio & Video Studio","tags":["clapper","take","scene"],"secondary":["<rect x=\"3\" y=\"9\" width=\"18\" height=\"11.5\" rx=\"3\"/>","<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"4.8\" rx=\"1.5\"/>"],"primary":["<path d=\"M9 4.8 7.6 9.2M13.5 4.8l-1.4 4.4M18 4.8l-1.4 4.4\"/>","<path d=\"M7 14h10M7 17h6\"/>"]},{"id":"camera-lens","name":"Camera Lens","category":"Media, Audio & Video Studio","tags":["camera","lens","aperture"],"secondary":["<circle cx=\"12\" cy=\"12\" r=\"8.6\"/>"],"primary":["<circle cx=\"12\" cy=\"12\" r=\"4.6\"/>","<path d=\"M12 3.4v3M12 17.6v3M3.4 12h3M17.6 12h3\"/>","<path d=\"M9.2 9.2l1.5-1.1\"/>"]},{"id":"resolution-4k","name":"Resolution Badge","category":"Media, Audio & Video Studio","tags":["resolution","4k","display"],"secondary":["<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"3.5\"/>"],"primary":["<path d=\"M7.5 9v4h3.5M11 9v4\"/>","<path d=\"M14.5 9v4M17.5 9l-3 2.5 3 1.5\"/>","<path d=\"M12 19v2M9 21h6\"/>"]},{"id":"render-queue","name":"Render Queue","category":"Media, Audio & Video Studio","tags":["render","queue","process"],"secondary":["<rect x=\"3\" y=\"4\" width=\"12\" height=\"16\" rx=\"3.5\"/>","<circle cx=\"18\" cy=\"15.5\" r=\"3\"/>"],"primary":["<path d=\"M6 8h6M6 11.5h6M6 15h4\"/>","<path d=\"M18 14v1.6l1.2.8\"/>"]},{"id":"play-circle","name":"Play Circle","category":"Media, Audio & Video Studio","tags":["play","start","media"],"secondary":["<circle cx=\"12\" cy=\"12\" r=\"8.5\"/>","<circle cx=\"12\" cy=\"12\" r=\"6.4\"/>"],"primary":["<path d=\"M10.6 9.4l4.6 2.6-4.6 2.6z\"/>"]},{"id":"pause-bars","name":"Pause Bars","category":"Media, Audio & Video Studio","tags":["pause","hold","media"],"secondary":["<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"8.5\"/>"],"primary":["<rect x=\"8.5\" y=\"8.5\" width=\"2.5\" height=\"7\" rx=\"1.25\"/>","<rect x=\"13\" y=\"8.5\" width=\"2.5\" height=\"7\" rx=\"1.25\"/>"]},{"id":"record-dot","name":"Record Dot","category":"Media, Audio & Video Studio","tags":["record","capture","live"],"secondary":["<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"9\"/>"],"primary":["<circle cx=\"12\" cy=\"12\" r=\"6.2\"/>","<circle cx=\"12\" cy=\"12\" r=\"3.4\"/>"]},{"id":"picture-gallery","name":"Picture Gallery","category":"Media, Audio & Video Studio","tags":["gallery","picture","album"],"secondary":["<rect x=\"5.5\" y=\"3.5\" width=\"15\" height=\"12\" rx=\"3\"/>"],"primary":["<rect x=\"3\" y=\"7.5\" width=\"15\" height=\"12\" rx=\"3\"/>","<circle cx=\"7.8\" cy=\"11.8\" r=\"1.1\"/>","<path d=\"M4.6 17.6l3.4-3.3 2.4 2.2 2.8-3.4 3.6 4.5\"/>"]},{"id":"color-palette","name":"Color Palette","category":"Media, Audio & Video Studio","tags":["palette","color","swatch"],"secondary":["<path d=\"M12 3.5a8.5 8.5 0 0 0 0 17c1.6 0 2.5-.9 2.5-2.1 0-.8-.4-1.3-.4-2 0-1.1.9-1.9 2-1.9h1.4a3.5 3.5 0 0 0 3.5-3.5c0-4.2-4-7.5-9-7.5z\"/>"],"primary":["<circle cx=\"8\" cy=\"9\" r=\"1.1\"/>","<circle cx=\"12\" cy=\"7.4\" r=\"1.1\"/>","<circle cx=\"16\" cy=\"9.6\" r=\"1.1\"/>","<circle cx=\"7.6\" cy=\"13.4\" r=\"1.1\"/>"]},{"id":"layers-stack","name":"Layers Stack","category":"Media, Audio & Video Studio","tags":["layers","stack","composite"],"secondary":["<path d=\"M12 3.5 21 8l-9 4.5L3 8z\"/>"],"primary":["<path d=\"M3 12.5l9 4.5 9-4.5\"/>","<path d=\"M3 16.5l9 4.5 9-4.5\"/>"]},{"id":"crop-frame","name":"Crop Frame","category":"Media, Audio & Video Studio","tags":["crop","frame","trim"],"secondary":["<path d=\"M8 3.5H6a2.5 2.5 0 0 0-2.5 2.5v2M16 3.5h2a2.5 2.5 0 0 1 2.5 2.5v2M8 20.5H6a2.5 2.5 0 0 1-2.5-2.5v-2M16 20.5h2a2.5 2.5 0 0 0 2.5-2.5v-2\"/>"],"primary":["<path d=\"M7.5 2.5v13.5h13.5\"/>","<path d=\"M2.5 7.5H16v13.5\"/>"]},{"id":"shield-check","name":"Shield Check","category":"Security, Licensing & Commerce","tags":["shield","check","protection"],"secondary":["<path d=\"M12 3.2l7.5 2.8v5.4c0 4.4-3.1 7.8-7.5 9.8-4.4-2-7.5-5.4-7.5-9.8V6z\"/>"],"primary":["<path d=\"M8.9 11.6l2.2 2.2 4-4.3\"/>"]},{"id":"verified-badge","name":"Verified Badge","category":"Security, Licensing & Commerce","tags":["verified","badge","trust"],"secondary":["<path d=\"M12 2.8l2.2 1.6 2.7-.2 1 2.5 2.2 1.6-.8 2.7.8 2.7-2.2 1.6-1 2.5-2.7-.2L12 21.2l-2.2-1.6-2.7.2-1-2.5-2.2-1.6.8-2.7-.8-2.7 2.2-1.6 1-2.5 2.7.2z\"/>"],"primary":["<path d=\"M8.9 11.9l2.2 2.2 4-4.4\"/>"]},{"id":"lock-closed","name":"Lock Closed","category":"Security, Licensing & Commerce","tags":["lock","secure","private"],"secondary":["<rect x=\"4.5\" y=\"10\" width=\"15\" height=\"10.5\" rx=\"3.5\"/>"],"primary":["<path d=\"M8 10V8.2a4 4 0 0 1 8 0V10\"/>","<circle cx=\"12\" cy=\"13.4\" r=\"1\"/>","<path d=\"M12 14.4v2.2\"/>"]},{"id":"lock-open","name":"Lock Open","category":"Security, Licensing & Commerce","tags":["unlock","access","open"],"secondary":["<rect x=\"4.5\" y=\"10\" width=\"14.5\" height=\"10\" rx=\"3.5\"/>"],"primary":["<path d=\"M9 10V8.2a4 4 0 0 1 7.6-1.7\"/>","<circle cx=\"12\" cy=\"13.4\" r=\".95\"/>","<path d=\"M11.8 13.6v2.4\"/>"]},{"id":"fingerprint-scan","name":"Fingerprint Scan","category":"Security, Licensing & Commerce","tags":["fingerprint","scan","identity"],"secondary":["<path d=\"M8 3.5H5.5A2.5 2.5 0 0 0 3 6v2.5M16 3.5h2.5A2.5 2.5 0 0 1 21 6v2.5M8 20.5H5.5A2.5 2.5 0 0 1 3 18v-2.5M16 20.5h2.5a2.5 2.5 0 0 0 2.5-2.5v-2.5\"/>"],"primary":["<path d=\"M7.8 10.5a5 5 0 0 1 8.4 1.4\"/>","<path d=\"M9.3 13.6a3.2 3.2 0 0 1 5.6 1.6c0 1.4-.3 2.5-.8 3.4\"/>","<path d=\"M12 11.4a1.6 1.6 0 0 1 1.5 1.7c0 1.4-.4 2.6-1 3.7\"/>"]},{"id":"key-vault","name":"Key Vault","category":"Security, Licensing & Commerce","tags":["vault","dial","safety"],"secondary":["<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5.5\"/>","<circle cx=\"12\" cy=\"12\" r=\"4.5\"/>"],"primary":["<path d=\"M12 7.5v2M12 14.5v2M7.5 12h2M14.5 12h2\"/>","<path d=\"M12 11.5v1\"/>"]},{"id":"license-doc","name":"License Doc","category":"Security, Licensing & Commerce","tags":["license","document","grant"],"secondary":["<path d=\"M5.5 3.5h8.5l4 4v13H5.5z\"/>","<path d=\"M13.8 3.5v4.2h4.2\"/>"],"primary":["<path d=\"M8.5 10h5M8.5 13h5M8.5 16h2.5\"/>","<circle cx=\"15\" cy=\"16.6\" r=\"2\"/>","<path d=\"M14.1 16.6l.7.7 1.2-1.4\"/>"]},{"id":"receipt-invoice","name":"Receipt Invoice","category":"Security, Licensing & Commerce","tags":["receipt","invoice","billing"],"secondary":["<path d=\"M6 3.5h12v16.6l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z\"/>"],"primary":["<path d=\"M9 8.5h6M9 12h6M9 15.5h3.5\"/>"]},{"id":"credit-card","name":"Credit Card","category":"Security, Licensing & Commerce","tags":["card","payment","checkout"],"secondary":["<rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"3.5\"/>","<path d=\"M2.5 9.5h19\"/>"],"primary":["<rect x=\"6\" y=\"12\" width=\"3.6\" height=\"3\" rx=\"1\"/>","<path d=\"M12 13.5h6.5M12 16h4\"/>"]},{"id":"wallet-pass","name":"Wallet Pass","category":"Security, Licensing & Commerce","tags":["wallet","pass","membership"],"secondary":["<path d=\"M4.5 8h15A2.5 2.5 0 0 1 22 10.5v7A2.5 2.5 0 0 1 19.5 20h-15A2.5 2.5 0 0 1 2 17.5v-7A2.5 2.5 0 0 1 4.5 8z\"/>","<rect x=\"10\" y=\"3.5\" width=\"10.5\" height=\"6.5\" rx=\"2.5\"/>"],"primary":["<path d=\"M6 14.5h6\"/>","<circle cx=\"17.6\" cy=\"14.5\" r=\"1.1\"/>"]},{"id":"globe-cdn","name":"Globe CDN","category":"Security, Licensing & Commerce","tags":["globe","network","edge"],"secondary":["<circle cx=\"12\" cy=\"12\" r=\"8.3\"/>","<ellipse cx=\"12\" cy=\"12\" rx=\"3.8\" ry=\"8.3\"/>"],"primary":["<path d=\"M3.7 12h16.6M4.9 8.2h14.2M4.9 15.8h14.2\"/>","<circle cx=\"6.4\" cy=\"8.4\" r=\".9\"/>","<circle cx=\"17\" cy=\"15.4\" r=\".9\"/>"]},{"id":"firewall-wall","name":"Firewall Wall","category":"Security, Licensing & Commerce","tags":["firewall","bricks","barrier"],"secondary":["<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"5\" rx=\"1.8\"/>","<rect x=\"3\" y=\"10\" width=\"18\" height=\"5\" rx=\"1.8\"/>","<rect x=\"3\" y=\"15.5\" width=\"18\" height=\"5\" rx=\"1.8\"/>"],"primary":["<path d=\"M9 4.5v5M15 10v5M9 15.5v5\"/>","<path d=\"M6 7h.01M18 12.5h.01M6 18h.01\"/>"]},{"id":"eye-privacy","name":"Eye Privacy","category":"Security, Licensing & Commerce","tags":["privacy","eye","hidden"],"secondary":["<path d=\"M2.8 12s3.4-6.2 9.2-6.2S21.2 12 21.2 12s-3.4 6.2-9.2 6.2S2.8 12 2.8 12z\"/>"],"primary":["<circle cx=\"12\" cy=\"12\" r=\"2.9\"/>","<path d=\"M4.6 19.4 19.4 4.6\"/>"]},{"id":"audit-log","name":"Audit Log","category":"Security, Licensing & Commerce","tags":["audit","log","inspect"],"secondary":["<rect x=\"3.5\" y=\"3.5\" width=\"13\" height=\"17\" rx=\"3\"/>"],"primary":["<path d=\"M7 8.5h6.5M7 12h6.5M7 15.5h3.5\"/>","<circle cx=\"17\" cy=\"16.5\" r=\"2.6\"/>","<path d=\"M18.9 18.4l2.1 2.1\"/>"]},{"id":"certificate-seal","name":"Certificate Seal","category":"Security, Licensing & Commerce","tags":["certificate","seal","award"],"secondary":["<rect x=\"4.5\" y=\"3\" width=\"15\" height=\"11\" rx=\"2.5\"/>"],"primary":["<path d=\"M7.5 6.5h6M7.5 9h4\"/>","<circle cx=\"12\" cy=\"15.5\" r=\"2.6\"/>","<path d=\"M10.2 17.4 9.4 21l2.6-1.4 2.6 1.4-.8-3.6\"/>"]},{"id":"alert-triangle","name":"Alert Triangle","category":"Security, Licensing & Commerce","tags":["alert","warning","notice"],"secondary":["<path d=\"M10.9 4.6a1.3 1.3 0 0 1 2.2 0l8 14.3a1.3 1.3 0 0 1-1.1 1.9H4a1.3 1.3 0 0 1-1.1-1.9z\"/>"],"primary":["<path d=\"M12 9.5v4.2\"/>","<path d=\"M12 16.6h.01\"/>"]},{"id":"bug-shield","name":"Bug Shield","category":"Security, Licensing & Commerce","tags":["bug","shield","defend"],"secondary":["<path d=\"M12 3.5 19 6v5.6c0 4.2-2.9 7.4-7 9.4-4.1-2-7-5.2-7-9.4V6z\"/>"],"primary":["<ellipse cx=\"12\" cy=\"12\" rx=\"2.6\" ry=\"3.4\"/>","<path d=\"M9.4 10.5 7.4 9M9.4 13.8l-2 1.4M14.6 10.5 16.6 9M14.6 13.8l2 1.4\"/>","<path d=\"M10.9 8.4 10 6.9M13.1 8.4 14 6.9\"/>"]},{"id":"tag-price","name":"Tag Price","category":"Security, Licensing & Commerce","tags":["tag","price","sale"],"secondary":["<path d=\"M11.5 3.5H20v8.5l-8.8 8.8a2 2 0 0 1-2.8 0l-5.7-5.7a2 2 0 0 1 0-2.8z\"/>"],"primary":["<circle cx=\"16.5\" cy=\"7.5\" r=\"1.3\"/>","<path d=\"M13.2 16.4 16.4 13.2\"/>","<circle cx=\"13.4\" cy=\"13.4\" r=\".9\"/>","<circle cx=\"16.2\" cy=\"16.2\" r=\".9\"/>"]},{"id":"cart-bag","name":"Cart Bag","category":"Security, Licensing & Commerce","tags":["bag","cart","purchase"],"secondary":["<path d=\"M5 8h14l-1.2 11.2a2.5 2.5 0 0 1-2.5 2.3H8.7a2.5 2.5 0 0 1-2.5-2.3z\"/>"],"primary":["<path d=\"M8.8 8V6.6a3.2 3.2 0 0 1 6.4 0V8\"/>","<path d=\"M12 12.8a1.7 1.7 0 0 1 1.6 1.7c0 1.3-1.6 2.5-1.6 2.5s-1.6-1.2-1.6-2.5a1.7 1.7 0 0 1 1.6-1.7z\"/>"]},{"id":"spark-crown","name":"Spark Crown","category":"Security, Licensing & Commerce","tags":["crown","premium","spark"],"secondary":["<path d=\"M4 17.5h16l1-9-4.5 3L12 5 7.5 11.5 3 8.5z\"/>"],"primary":["<path d=\"M5.5 20h13\"/>","<path d=\"M19.2 2.8l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z\"/>"]},{"id":"arrow-up-right","name":"Arrow Up Right","category":"Navigation, Arrows & Micro-Interactions","tags":["arrow","outbound","launch"],"secondary":["<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5.5\"/>"],"primary":["<path d=\"M8.5 15.5 15.5 8.5\"/>","<path d=\"M10 8.5h5.5V14\"/>"]},{"id":"arrow-left-right","name":"Arrow Left Right","category":"Navigation, Arrows & Micro-Interactions","tags":["arrow","swap","exchange"],"secondary":["<rect x=\"2.5\" y=\"8.5\" width=\"19\" height=\"7\" rx=\"3.5\"/>"],"primary":["<path d=\"M9.5 12H5.8M7.6 10.2 5.6 12l2 1.8\"/>","<path d=\"M14.5 12h3.7M16.4 10.2l2 1.8-2 1.8\"/>"]},{"id":"chevron-stack","name":"Chevron Stack","category":"Navigation, Arrows & Micro-Interactions","tags":["chevron","stack","menu"],"secondary":["<rect x=\"4.5\" y=\"3\" width=\"15\" height=\"18\" rx=\"4.5\"/>"],"primary":["<path d=\"M8.6 8.4 12 11.6l3.4-3.2\"/>","<path d=\"M8.6 13.4 12 16.6l3.4-3.2\"/>"]},{"id":"chevron-down","name":"Chevron Down","category":"Navigation, Arrows & Micro-Interactions","tags":["chevron","expand","dropdown"],"secondary":["<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"6\"/>"],"primary":["<path d=\"M8.5 10.4 12 13.8l3.5-3.4\"/>","<path d=\"M12 17.2h.01\"/>"]},{"id":"refresh-cycle","name":"Refresh Cycle","category":"Navigation, Arrows & Micro-Interactions","tags":["refresh","reload","cycle"],"secondary":["<path d=\"M19.5 12A7.5 7.5 0 1 0 17.3 6.7\"/>"],"primary":["<path d=\"M14.3 6.3 17.3 6.7 16.9 3.7\"/>"]},{"id":"sync-loop","name":"Sync Loop","category":"Navigation, Arrows & Micro-Interactions","tags":["sync","loop","exchange"],"secondary":["<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"15\" rx=\"7.5\"/>"],"primary":["<path d=\"M7 10h7.6M12.6 7.6 14.9 10l-2.3 2.4\"/>","<path d=\"M17 14.5H9.4M11.4 12.1 9.1 14.5l2.3 2.4\"/>"]},{"id":"drag-handle","name":"Drag Handle","category":"Navigation, Arrows & Micro-Interactions","tags":["drag","handle","reorder"],"secondary":["<rect x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"5\"/>"],"primary":["<path d=\"M10 8h.01M14 8h.01M10 12h.01M14 12h.01M10 16h.01M14 16h.01\"/>"]},{"id":"magnetic-snap","name":"Magnetic Snap","category":"Navigation, Arrows & Micro-Interactions","tags":["magnet","snap","attach"],"secondary":["<path d=\"M6 4.5h4v8a2 2 0 0 0 4 0v-8h4v8a6 6 0 0 1-12 0z\"/>"],"primary":["<path d=\"M6 7.5h4M14 7.5h4\"/>","<path d=\"M12 17.5V19M10.2 19h3.6\"/>"]},{"id":"zoom-in","name":"Zoom In","category":"Navigation, Arrows & Micro-Interactions","tags":["zoom","magnify","closer"],"secondary":["<circle cx=\"10.8\" cy=\"10.8\" r=\"6.6\"/>","<path d=\"M15.7 15.7 20.6 20.6\"/>"],"primary":["<path d=\"M8 10.8h5.6M10.8 8v5.6\"/>"]},{"id":"zoom-out","name":"Zoom Out","category":"Navigation, Arrows & Micro-Interactions","tags":["zoom","reduce","farther"],"secondary":["<circle cx=\"10.6\" cy=\"10.6\" r=\"6.6\"/>","<path d=\"M15.4 15.4 20.4 20.4\"/>"],"primary":["<path d=\"M7.8 10.6h5.6\"/>"]},{"id":"maximize-expand","name":"Maximize Expand","category":"Navigation, Arrows & Micro-Interactions","tags":["maximize","expand","fullscreen"],"secondary":["<rect x=\"8.5\" y=\"8.5\" width=\"7\" height=\"7\" rx=\"2\"/>"],"primary":["<path d=\"M4 9.5V4h5.5M20 9.5V4h-5.5M4 14.5V20h5.5M20 14.5V20h-5.5\"/>"]},{"id":"minimize-collapse","name":"Minimize Collapse","category":"Navigation, Arrows & Micro-Interactions","tags":["minimize","collapse","shrink"],"secondary":["<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4.5\"/>"],"primary":["<path d=\"M9 4.5v4.5H4.5M15 4.5V9h4.5M9 19.5V15H4.5M15 19.5V15h4.5\"/>"]},{"id":"pin-tack","name":"Pin Tack","category":"Navigation, Arrows & Micro-Interactions","tags":["pin","tack","anchor"],"secondary":["<circle cx=\"12\" cy=\"7\" r=\"3.6\"/>"],"primary":["<path d=\"M12 10.6v3.4\"/>","<path d=\"M8.3 20.2 12 14l3.7 6.2\"/>"]},{"id":"bookmark-ribbon","name":"Bookmark Ribbon","category":"Navigation, Arrows & Micro-Interactions","tags":["bookmark","ribbon","save"],"secondary":["<rect x=\"5\" y=\"3.5\" width=\"14\" height=\"17\" rx=\"3\"/>"],"primary":["<path d=\"M9.5 3.5v8l2.5-1.8 2.5 1.8v-8\"/>"]},{"id":"link-chain","name":"Link Chain","category":"Navigation, Arrows & Micro-Interactions","tags":["link","chain","connect"],"secondary":["<path d=\"M9.5 7.5H7a4.5 4.5 0 0 0 0 9h2.5\"/>","<path d=\"M14.5 7.5H17a4.5 4.5 0 0 1 0 9h-2.5\"/>"],"primary":["<path d=\"M9.5 12h5\"/>"]},{"id":"share-nodes","name":"Share Nodes","category":"Navigation, Arrows & Micro-Interactions","tags":["share","nodes","network"],"secondary":["<circle cx=\"17.5\" cy=\"5.5\" r=\"2.3\"/>","<circle cx=\"6.5\" cy=\"12\" r=\"2.3\"/>","<circle cx=\"17.5\" cy=\"18.5\" r=\"2.3\"/>"],"primary":["<path d=\"M8.6 10.9 15.4 6.6M8.6 13.1l6.8 4.3\"/>"]},{"id":"download-tray","name":"Download Tray","category":"Navigation, Arrows & Micro-Interactions","tags":["download","tray","save"],"secondary":["<path d=\"M4 14.5v3a2.5 2.5 0 0 0 2.5 2.5h11a2.5 2.5 0 0 0 2.5-2.5v-3\"/>"],"primary":["<path d=\"M12 3.5v9\"/>","<path d=\"M8.4 9.1 12 12.7l3.6-3.6\"/>"]},{"id":"upload-arrow","name":"Upload Arrow","category":"Navigation, Arrows & Micro-Interactions","tags":["upload","send","publish"],"secondary":["<path d=\"M4.5 14v3.2a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5V14\"/>"],"primary":["<path d=\"M12 12.5v-9\"/>","<path d=\"M8.4 7.1 12 3.5l3.6 3.6\"/>"]},{"id":"cursor-pointer","name":"Cursor Pointer","category":"Navigation, Arrows & Micro-Interactions","tags":["cursor","pointer","click"],"secondary":["<path d=\"M6.5 3.2 18.2 12.5l-5.6 1.1-2.6 5.3z\"/>"],"primary":["<path d=\"M15.2 4.6a5 5 0 0 1 3.4 4.9\"/>","<path d=\"M18.6 2.8a8.4 8.4 0 0 1 2.4 6.1\"/>"]},{"id":"check-circle","name":"Check Circle","category":"Navigation, Arrows & Micro-Interactions","tags":["check","confirm","done"],"secondary":["<circle cx=\"12\" cy=\"12\" r=\"8.4\"/>"],"primary":["<path d=\"M7.8 12.3l2.8 2.8 5.6-6\"/>"]}];
+
+(function () {
+  "use strict";
+
+  const STYLES = [
+    { id: "regular", label: "Regular 1.5px", stroke: 1.5, box: 24, preview: 48 },
+    { id: "semibold", label: "Semibold 2.0px", stroke: 2, box: 24, preview: 48 },
+    { id: "layered", label: "Layered Depth", stroke: 1.75, box: 24, preview: 48 },
+    { id: "tile", label: "Frosted Tiles", stroke: 1.75, box: 48, preview: 72 },
+  ];
+  const COLORS = ["#1D1D1F", "#0071E3", "#0F766E", "#7C3AED"];
+  const byId = new Map(PACK.map((icon) => [icon.id, icon]));
+  const state = { query: "", category: "all", style: "regular", color: COLORS[0] };
+
+  const grid = document.getElementById("grid");
+  const styleTabs = document.getElementById("style-tabs");
+  const categoryPills = document.getElementById("category-pills");
+  const swatchBar = document.getElementById("swatches");
+  const searchInput = document.getElementById("search");
+  const resultCount = document.getElementById("result-count");
+  const emptyState = document.getElementById("empty");
+  const toastEl = document.getElementById("toast");
+
+  const CATEGORIES = [];
+  PACK.forEach((icon) => {
+    if (CATEGORIES.indexOf(icon.category) === -1) CATEGORIES.push(icon.category);
+  });
+
+  const ENTITIES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ENTITIES[character]);
+  }
+
+  function styleById(id) {
+    return STYLES.filter((entry) => entry.id === id)[0] || STYLES[0];
+  }
+
+  function svgMarkup(icon, styleId, color, size) {
+    const style = styleById(styleId);
+    const dimension = size || style.preview;
+    const label = escapeHtml(icon.name);
+    const secondary = icon.secondary.join("");
+    const primary = icon.primary.join("");
+
+    if (styleId === "tile") {
+      return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="' + dimension +
+        '" height="' + dimension + '" fill="none" stroke-linecap="round" stroke-linejoin="round"' +
+        ' role="img" aria-label="' + label + '">' +
+        '<rect x="2" y="2" width="44" height="44" rx="12" fill="#F5F7FA" stroke="#E2E8F0" stroke-width="1.5"/>' +
+        '<rect x="3.5" y="3.5" width="41" height="41" rx="10.5" fill="none" stroke="#FFFFFF" stroke-width="1"/>' +
+        '<g transform="translate(12 12)">' +
+        '<g fill="#0071E3" fill-opacity="0.16" stroke="#0071E3" stroke-opacity="0.55">' + secondary + '</g>' +
+        '<g stroke="' + color + '" stroke-width="1.75">' + primary + '</g>' +
+        "</g></svg>"
+      );
+    }
+
+    const layer =
+      styleId === "layered"
+        ? '<g fill="' + color + '" fill-opacity="0.18" stroke="' + color +
+          '" stroke-opacity="0.45">' + secondary + "</g>" + primary
+        : secondary + primary;
+
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' + dimension +
+      '" height="' + dimension + '" fill="none" stroke="' + color + '" stroke-width="' + style.stroke +
+      '" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + label + '">' +
+      layer + "</svg>"
+    );
+  }
+
+  function matches(icon) {
+    if (state.category !== "all" && icon.category !== state.category) return false;
+    const query = state.query.trim().toLowerCase();
+    if (!query) return true;
+    return (
+      icon.name.toLowerCase().indexOf(query) !== -1 ||
+      icon.id.indexOf(query) !== -1 ||
+      icon.tags.some((tag) => tag.indexOf(query) !== -1)
+    );
+  }
+
+  function cardMarkup(icon) {
+    return (
+      '<article class="card" data-id="' + icon.id + '">' +
+      '<button class="preview" type="button" data-copy aria-label="Copy ' + escapeHtml(icon.name) + ' SVG">' +
+      svgMarkup(icon, state.style, state.color) +
+      '<span class="copy-hint">Copy SVG</span>' +
+      "</button>" +
+      '<div class="meta"><h2>' + escapeHtml(icon.name) + "</h2><code>" + icon.id + "</code></div>" +
+      '<div class="actions">' +
+      '<button class="btn primary" type="button" data-copy>Copy SVG</button>' +
+      '<button class="btn ghost" type="button" data-download>Download</button>' +
+      "</div></article>"
+    );
+  }
+
+  function render() {
+    const visible = PACK.filter(matches);
+    grid.innerHTML = visible.map(cardMarkup).join("");
+    emptyState.hidden = visible.length !== 0;
+    resultCount.innerHTML =
+      'Showing <span class="num">' + visible.length + "</span> of " + PACK.length +
+      " icons · " + styleById(state.style).label + " · " + state.color;
+  }
+
+  function buildCategories() {
+    const entries = [{ id: "all", label: "All", count: PACK.length }].concat(
+      CATEGORIES.map((category) => ({
+        id: category,
+        label: category,
+        count: PACK.filter((icon) => icon.category === category).length,
+      }))
+    );
+    categoryPills.innerHTML = entries
+      .map(
+        (entry) =>
+          '<button type="button" data-category="' + escapeHtml(entry.id) +
+          '" aria-pressed="' + (entry.id === state.category) + '">' +
+          escapeHtml(entry.label) + ' <span class="count">' + entry.count + "</span></button>"
+      )
+      .join("");
+  }
+
+  function buildStyles() {
+    styleTabs.innerHTML = STYLES.map(
+      (style) =>
+        '<button type="button" role="tab" data-style="' + style.id +
+        '" aria-selected="' + (style.id === state.style) + '">' + style.label + "</button>"
+    ).join("");
+  }
+
+  function buildSwatches() {
+    COLORS.forEach((color) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "swatch";
+      button.dataset.color = color;
+      button.style.background = color;
+      button.title = color;
+      button.setAttribute("aria-label", "Preview color " + color);
+      button.setAttribute("aria-pressed", String(color === state.color));
+      swatchBar.appendChild(button);
+    });
+  }
+
+  let toastTimer = 0;
+
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 1900);
+  }
+
+  function standaloneSvg(icon) {
+    return svgMarkup(icon, state.style, state.color, styleById(state.style).box);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (error) {
+        /* fall back to the selection method below */
+      }
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+    document.body.removeChild(area);
+    return copied;
+  }
+
+  async function copySvg(icon) {
+    const copied = await copyText(standaloneSvg(icon));
+    showToast(copied ? icon.name + " SVG copied" : "Copy blocked — use Download instead");
+  }
+
+  function downloadSvg(icon) {
+    const blob = new Blob([standaloneSvg(icon)], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = icon.id + "-" + state.style + ".svg";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(icon.name + " downloaded");
+  }
+
+  styleTabs.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-style]");
+    if (!button) return;
+    state.style = button.dataset.style;
+    styleTabs.querySelectorAll("button").forEach((node) => {
+      node.setAttribute("aria-selected", String(node === button));
+    });
+    render();
+  });
+
+  categoryPills.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-category]");
+    if (!button) return;
+    state.category = button.dataset.category;
+    categoryPills.querySelectorAll("button").forEach((node) => {
+      node.setAttribute("aria-pressed", String(node === button));
+    });
+    render();
+  });
+
+  swatchBar.addEventListener("click", (event) => {
+    const button = event.target.closest(".swatch");
+    if (!button) return;
+    state.color = button.dataset.color;
+    swatchBar.querySelectorAll(".swatch").forEach((node) => {
+      node.setAttribute("aria-pressed", String(node === button));
+    });
+    render();
+  });
+
+  searchInput.addEventListener("input", () => {
+    state.query = searchInput.value;
+    render();
+  });
+
+  grid.addEventListener("click", (event) => {
+    const card = event.target.closest(".card");
+    if (!card) return;
+    const icon = byId.get(card.dataset.id);
+    if (!icon) return;
+    if (event.target.closest("[data-copy]")) {
+      copySvg(icon);
+      return;
+    }
+    if (event.target.closest("[data-download]")) {
+      downloadSvg(icon);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== searchInput) {
+      event.preventDefault();
+      searchInput.focus();
+      return;
+    }
+    if (event.key === "Escape" && document.activeElement === searchInput) {
+      searchInput.value = "";
+      state.query = "";
+      render();
+      searchInput.blur();
+    }
+  });
+
+  buildCategories();
+  buildStyles();
+  buildSwatches();
+  render();
+})();
+</script>
+</body>
+</html>
